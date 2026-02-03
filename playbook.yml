@@ -1,0 +1,16 @@
+- name: Configure Web Server
+  hosts: webservers
+  become: yes  # Runs commands as 'sudo'
+
+  tasks:
+    - name: Ensure nginx is at the latest version
+      ansible.builtin.dnf:
+        name: nginx
+        state: latest
+        update_cache: yes
+
+    - name: Make sure nginx is started and enabled
+      ansible.builtin.service:
+        name: nginx
+        state: started
+        enabled: yes
